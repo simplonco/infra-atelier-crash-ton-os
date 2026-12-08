@@ -18,7 +18,7 @@ L'une d'entre elles vise à cloisonner le système d'exploitation pour éviter q
 
 ---
 
-# Le contexte général
+## Le contexte général
 
 Commençons par l'évident : un disque ne permet de stocker qu'une quantité finie d'informations. Une fois cette quantité atteinte, il n'est plus possible d'enregistrer quoi que ce soit à moins de supprimer auparavant.
 
@@ -30,7 +30,7 @@ Si *Christophe* enregistre ces iso sur la même partition que le système, il va
 
 Une solution : créer 2 partitions sur le disque. Une partition pour le système d'exploitation et une autre pour l'utilisation personnelle de *Christophe* (par exemple pour `/home/christophe`). Ainsi, si *Christophe* remplit la seconde partition, il ne pourra plus télécharger de nouvelles iso, mais le système lui, pourra continuer à fonctionner correctement.
 
-# Le crash test grandeur nature
+## Le crash test grandeur nature
 
 Essayons de voir ce qu'il se passe lorsqu'un système d'exploitation se retrouve sur un disque plein.
 Nous prendrons ici l'exemple d'une distribution **Ubuntu** de **GNU/Linux** qu'on peut télécharger sur le site officiel.
@@ -44,7 +44,7 @@ Les expérimentations pratiques ont été testées sur une machine virtuelle Ubu
 Elles peuvent être reproduites avec d'autres distributions Linux, et sur d'autres environnements, mais des différences peuvent alors apparaître.
 {:.alert-info}
 
-## Étape 1 : Création d'un environnement de test
+### Étape 1 : Création d'un environnement de test
 
 Nous utiliserons **VirtualBox** pour créer une machine virtuelle pour ce test. Cette *VM* n'étant pas destinée à être réellement utilisée, on peut se contenter de lui allouer peu de ressources.
 
@@ -83,7 +83,7 @@ Cette partition est nécessaire à **UEFI**.
 
 C'est cette dernière partition qui est utilisée pour le système.
 
-## Étape 2 : Simuler une saturation du stockage
+### Étape 2 : Simuler une saturation du stockage
 
 La commande `df` permet d'afficher le taux d'utilisation des partitions :
 
@@ -161,7 +161,7 @@ Le système ne parvient pas à démarrer correctement et reste probablement bloq
 
 ![image du démarrage d'une VM ubuntu qui est bloqué](images/ubuntu-boot-blocked.png)
 
-## Étape 3 : Réparer un système défaillant
+### Étape 3 : Réparer un système défaillant
 
 La VM **Ubuntu** est bloquée dans son processus de démarrage, il n'est donc pas possible en l'état d'interagir avec elle.
 
@@ -180,7 +180,7 @@ Une console permettant d'interagir avec le système s'ouvre. L'utilisateur y est
 Profites en pour nettoyer le fichier et redémarrer la machine avec la commande `reboot`.
 Le système devrait être à nouveau opérationnel.
 
-## Étape 4 : Créer des partitions
+### Étape 4 : Créer des partitions
 
 **VirtualBox** permet d'ajouter des nouveaux disques à une VM existante. Cette opération peut même être réalisée *à chaud* (i.e. sans éteindre la machine).
 
